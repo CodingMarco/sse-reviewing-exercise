@@ -52,7 +52,10 @@ def main() -> None:
     parser.add_argument("input", type=Path, help="initial temperature image")
     parser.add_argument("output", type=Path, help="folder for the output PNGs")
     parser.add_argument("--steps", type=positive_int, default=100, help="total time steps")
-    parser.add_argument("--every", type=positive_int, default=10, help="steps between snapshots")
+    parser.add_argument(
+        "--every", type=positive_int, default=10,
+        help="steps between snapshots; the initial and final states are always saved",
+    )
     parser.add_argument(
         "--diffusion", type=diffusion_factor, default=0.2,
         help="diffusion factor per step, in (0, 0.25]",
@@ -67,11 +70,12 @@ def main() -> None:
         temperature = read_temperature(args.input)
         args.output.mkdir(parents=True, exist_ok=True)
         width = max(6, len(str(args.steps)))
-        for step in range(1, args.steps + 1):
-            temperature = advance(temperature, args.diffusion)
+        for step in range(args.steps + 1):
             if step % args.every == 0 or step == args.steps:
                 path = args.output / f"heat_{step:0{width}d}.png"
                 write_snapshot(temperature, path, args.colormap)
+            if step < args.steps:
+                temperature = advance(temperature, args.diffusion)
     except OSError as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
 

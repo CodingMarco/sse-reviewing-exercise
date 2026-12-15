@@ -11,19 +11,14 @@ uv sync --locked
 uv run --locked python heat.py examples/hot-spot.png output --steps 100 --every 10 --colormap heat
 ```
 
-The input image and output folder are required. The defaults are 100 steps, a snapshot every 10 steps, a diffusion factor of 0.2 (`--diffusion`), and `--colormap grayscale`. The example writes `output/heat_000010.png` through `output/heat_000100.png`. The final step is always saved, even when it falls between snapshot intervals. A snapshot replaces any file with the same name. Both palettes use a fixed temperature scale across all frames.
+The input image and output folder are required. The defaults are 100 steps, a snapshot every 10 steps, a diffusion factor of 0.2 (`--diffusion`), and `--colormap grayscale`. The example writes the initial state to `output/heat_000000.png`, then saves every 10th step through `output/heat_000100.png`. The initial and final states are always saved, even if the final step falls between snapshot intervals. A snapshot replaces any file with the same name. Both palettes use a fixed temperature scale across all frames.
 
 Try `examples/hot-edge.png` for heat spreading inward from an insulated edge, or `examples/checkerboard.png` to see alternating hot and cold squares blend together.
 
-## Run with Podman
+## Run in a container
 
 ```sh
-podman build -t heat2d .
-mkdir -p output
-podman run --rm --userns=keep-id \
-  -v "$PWD/examples/hot-spot.png:/data/input.png:ro,Z" \
-  -v "$PWD/output:/data/output:Z" \
-  heat2d /data/input.png /data/output --steps 1000 --every 100 --colormap heat
+./run-container.sh examples/hot-spot.png output --steps 1000 --every 100 --colormap heat
 ```
 
-For Docker on Linux, use `docker` in place of `podman` and replace `--userns=keep-id` with `--user "$(id -u):$(id -g)"`.
+The script uses Podman if installed, otherwise Docker. It builds the image, creates the output folder, and runs the container with your user ID. Pass simulator options after the input image and output folder. Run `./run-container.sh --help` to see all simulator options.
