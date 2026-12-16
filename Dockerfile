@@ -3,7 +3,7 @@ FROM docker.io/library/python:3.13-alpine AS base
 FROM base AS dependencies
 COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 WORKDIR /app
-COPY pyproject.toml uv.lock README.md ./
+COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-cache
 
 FROM base
