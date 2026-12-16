@@ -27,8 +27,9 @@ else
     output=$(realpath -- "$2")
     shift 2
     run_args=(
-        -v "$input:/data/input.png:ro,Z"
-        -v "$output:/data/output:Z"
+        --security-opt label=disable
+        -v "$input:/data/input.png:ro"
+        -v "$output:/data/output"
         heat2d /data/input.png /data/output "$@"
     )
 fi
