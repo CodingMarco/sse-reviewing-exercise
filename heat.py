@@ -69,6 +69,8 @@ def main() -> None:
     try:
         temperature = read_temperature(args.input)
         args.output.mkdir(parents=True, exist_ok=True)
+        for stale in args.output.glob("heat_[0-9]*.png"):
+            stale.unlink()
         width = max(6, len(str(args.steps)))
         for step in range(args.steps + 1):
             if step % args.every == 0 or step == args.steps:
