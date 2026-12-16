@@ -21,7 +21,8 @@ project_dir=$(dirname -- "$(realpath -- "$0")")
 if [[ $1 == --help || $1 == -h ]]; then
     run_args=(heat2d "$1")
 else
-    input=$(realpath -e -- "$1")
+    [[ -f $1 ]] || { printf 'Input image not found: %s\n' "$1" >&2; exit 1; }
+    input=$(realpath -- "$1")
     mkdir -p -- "$2"
     output=$(realpath -- "$2")
     shift 2
