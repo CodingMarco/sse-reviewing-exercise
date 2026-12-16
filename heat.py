@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 
 def read_temperature(path: Path) -> np.ndarray:
     with Image.open(path) as image:
-        if image.mode.startswith("I;16"):
+        if image.mode == "I" or image.mode.startswith("I;16"):
             return np.asarray(image, dtype=np.float64) / 257
         return np.asarray(image.convert("L"), dtype=np.float64)
 
