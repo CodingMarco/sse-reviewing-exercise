@@ -39,8 +39,8 @@ def positive_int(value: str) -> int:
 
 def diffusion_factor(value: str) -> float:
     number = float(value)
-    if not 0 < number <= 0.25:
-        raise argparse.ArgumentTypeError("must be greater than 0 and at most 0.25")
+    if not 0 < number < 0.25:
+        raise argparse.ArgumentTypeError("must be greater than 0 and less than 0.25")
     return number
 
 
@@ -58,7 +58,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--diffusion", type=diffusion_factor, default=0.2,
-        help="diffusion factor per step, in (0, 0.25]",
+        help="diffusion factor per step, in (0, 0.25)",
     )
     parser.add_argument(
         "--colormap", choices=("grayscale", "heat"), default="grayscale",

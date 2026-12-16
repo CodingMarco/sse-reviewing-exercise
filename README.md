@@ -1,6 +1,6 @@
 # sse-reviewing-exercise
 
-A 2D heat equation simulator for the Simulation Software Engineering course at the University of Stuttgart. A grayscale image supplies the initial temperatures: black is cold and white is hot. The solver uses an explicit five-point finite-difference stencil on a square grid with insulated edges. The diffusion factor is `α Δt / Δx²` and must be greater than 0 and at most 0.25 for stability.
+A 2D heat equation simulator for the Simulation Software Engineering course at the University of Stuttgart. A grayscale image supplies the initial temperatures: black is cold and white is hot. The solver uses an explicit five-point finite-difference stencil on a square grid with insulated edges. The diffusion factor is `α Δt / Δx²` and must be greater than 0 and less than 0.25 to damp pixel-scale patterns.
 
 ## Run locally
 
